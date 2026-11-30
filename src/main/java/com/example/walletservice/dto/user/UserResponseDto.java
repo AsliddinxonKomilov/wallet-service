@@ -5,7 +5,7 @@ import com.example.walletservice.enums.UserStatus;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
-public record UserResponse (
+public record UserResponseDto (
         UUID id,
         String fullName,
         String email,

@@ -1,6 +1,6 @@
 package com.example.walletservice.controller;
 
-import com.example.walletservice.dto.user.CreateUserRequest;
+import com.example.walletservice.dto.user.UserRequestDto;
 import com.example.walletservice.service.UserService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -22,7 +22,7 @@ public class UserController {
     }
 
     @PostMapping("/users")
-    public ResponseEntity<UUID> create(@RequestBody CreateUserRequest request) {
+    public ResponseEntity<UUID> create(@RequestBody UserRequestDto request) {
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(userService.create(request));

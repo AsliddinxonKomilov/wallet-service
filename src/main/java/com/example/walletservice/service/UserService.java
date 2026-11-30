@@ -1,6 +1,6 @@
 package com.example.walletservice.service;
 
-import com.example.walletservice.dto.user.CreateUserRequest;
+import com.example.walletservice.dto.user.UserRequestDto;
 import com.example.walletservice.model.User;
 import com.example.walletservice.repository.UserRepository;
 import lombok.AccessLevel;
@@ -20,7 +20,7 @@ public class UserService {
     UserRepository userRepository;
 
     @Transactional
-    public UUID create(CreateUserRequest userRequest) {
+    public UUID create(UserRequestDto userRequest) {
         User user = new User();
         user.setFullName(userRequest.fullName());
         user.setEmail(userRequest.email());

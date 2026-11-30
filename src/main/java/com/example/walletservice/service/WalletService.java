@@ -87,6 +87,6 @@ public class WalletService {
     }
 
     public TransferDto transferAmount(TransferDto transferDto) {
-
+        if ()
     }
 }
