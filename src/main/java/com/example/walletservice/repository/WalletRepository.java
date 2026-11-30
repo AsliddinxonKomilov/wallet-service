@@ -9,5 +9,5 @@ import java.util.UUID;
 @Repository
 public interface WalletRepository extends JpaRepository<Wallet,UUID> {
     List<Wallet> findAllByUserId(UUID userId);
-    boolean existsByWalletNumber(String walletNumber);
+    boolean findByWalletNumber(String walletNumber);
 }

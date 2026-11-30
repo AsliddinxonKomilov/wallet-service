@@ -5,8 +5,8 @@ import java.math.BigDecimal;
 import java.util.UUID;
 
 public record TransferDto(
-        UUID fromUserId,
-        UUID toUserId,
+        String fromWalletNumber,
+        String toWalletNumber,
         BigDecimal amount
         ) {
 }

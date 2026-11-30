@@ -86,7 +86,40 @@ public class WalletService {
         return sb.toString();
     }
 
-    public TransferDto transferAmount(TransferDto transferDto) {
-        if ()
+    @Transactional
+    public WalletResponse transfer(TransferDto request) {
+        if (request.amount() == null || request.amount().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Amount must be greater than zero");
+        }
+
+        if (request.fromWalletNumber().equals(request.toWalletNumber())) {
+            throw new IllegalArgumentException("Cannot transfer to the same wallet");
+        }
+
+        Wallet sender = walletRepository.findByWalletNumber(request.fromWalletNumber())
+                .orElseThrow(() -> new IllegalArgumentException("Sender wallet not found"));
+
+        Wallet receiver = walletRepository.findByWalletNumber(request.toWalletNumber())
+                .orElseThrow(() -> new IllegalArgumentException("Receiver wallet not found"));
+
+        if (sender.getStatus() != WalletStatus.ACTIVE || receiver.getStatus() != WalletStatus.ACTIVE) {
+            throw new IllegalStateException("Both wallets must be active");
+        }
+
+        if (sender.getBalance().compareTo(request.amount()) < 0) {
+            throw new IllegalArgumentException("Insufficient balance");
+        }
+
+        sender.setBalance(sender.getBalance().subtract(request.amount()));
+        receiver.setBalance(receiver.getBalance().add(request.amount()));
+
+        return new WalletResponse(
+                sender.getId(),
+                sender.getWalletNumber(),
+                sender.getCurrency(),
+                sender.getBalance(),
+                sender.getStatus(),
+                sender.getCreatedAt()
+        );
     }
 }
