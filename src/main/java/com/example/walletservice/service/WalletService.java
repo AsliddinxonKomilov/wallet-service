@@ -27,12 +27,12 @@ public class WalletService {
 
     private final UserRepository userRepository;
     private final WalletRepository walletRepository;
-    private final TransferDto walletDeposit;
 
-    public WalletService(UserRepository userRepository, WalletRepository walletRepository, TransferDto walletDeposit) {
+
+    public WalletService(UserRepository userRepository, WalletRepository walletRepository) {
         this.userRepository = userRepository;
         this.walletRepository = walletRepository;
-        this.walletDeposit = walletDeposit;
+
     }
 
     @Transactional
