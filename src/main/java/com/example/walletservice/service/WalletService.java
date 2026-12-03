@@ -32,7 +32,6 @@ public class WalletService {
     public WalletService(UserRepository userRepository, WalletRepository walletRepository) {
         this.userRepository = userRepository;
         this.walletRepository = walletRepository;
-
     }
 
     @Transactional

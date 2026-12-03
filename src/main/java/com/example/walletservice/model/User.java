@@ -1,5 +1,6 @@
 package com.example.walletservice.model;
 
+import com.example.walletservice.enums.Role;
 import com.example.walletservice.enums.UserStatus;
 import jakarta.persistence.*;
 import lombok.*;
@@ -25,17 +26,23 @@ public class User {
     @Column(nullable = false, name = "full_name")
     String fullName;
 
+    @Column(nullable = false, unique = true, name = "username")
+    String username;
+
     @Column(nullable = false, unique = true, name = "email")
     String email;
 
-    @Column(nullable = false,name = "password")
+    @Column(nullable = false, name = "password")
     String password;
 
+    @Column
+    Role role = Role.USER;
+
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false,name = "status")
+    @Column(nullable = false, name = "status")
     UserStatus status = UserStatus.PENDING;
 
-    @Column(nullable = false,name = "created_at")
+    @Column(nullable = false, name = "created_at")
     LocalDateTime createdAt = LocalDateTime.now();
 
     @OneToMany(mappedBy = "user", fetch = FetchType.LAZY)
